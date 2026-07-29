@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Change Set Review",
+  "description": "Payload schema for multi-role-review of a specific change set (MR/PR, commit range, or file diff).",
+  "type": "object",
+  "required": ["change_set", "reviews", "combined_verdict"],
+  "properties": {
+    "change_set": {
+      "type": "object",
+      "required": ["description"],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "source_branch": {
+          "type": "string"
+        },
+        "target_branch": {
+          "type": "string"
+        },
+        "files_changed": {
+          "type": "integer"
+        },
+        "mr_url": {
+          "type": "string"
+        }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "report-envelope.schema.json"
+      },
+      "description": "Individual role reports"
+    },
+    "combined_verdict": {
+      "type": "string",
+      "enum": ["approve", "approve_with_notes", "request_changes", "blocked"],
+      "description": "Synthesized verdict across all role reviews"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Human-readable synthesis of all role findings"
+    },
+    "blocking_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Issues that must be resolved before merge"
+    }
+  }
+}
